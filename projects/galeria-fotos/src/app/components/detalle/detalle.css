@@ -1,0 +1,80 @@
+/* galeria-fotos/src/app/components/detalle/detalle.css */
+
+.detalle-container {
+  display: flex;
+  gap: 30px;
+  padding: 20px;
+  flex-wrap: wrap; /* Permite que los elementos se apilen en móvil */
+  justify-content: center;
+}
+
+.imagen-display, .formulario-edicion {
+  flex: 1 1 45%; /* En escritorio, ocupan casi la mitad cada uno */
+  min-width: 300px; /* Ancho mínimo para legibilidad en móvil */
+}
+
+/* --- Imagen --- */
+.imagen-display {
+  text-align: center;
+}
+
+.imagen-display img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* --- Formulario --- */
+.formulario-edicion {
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+.form-group label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 5px;
+  color: #333;
+}
+.form-group input {
+  width: 100%;
+  padding: 10px;
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.error-msg {
+  color: #d9534f; /* Rojo para errores */
+  font-size: 0.85em;
+  margin-top: 5px;
+}
+
+button[type="submit"] {
+  background-color: #28a745; 
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  width: 100%;
+}
+
+button[type="submit"]:disabled {
+  background-color: #6c757d;
+  cursor: not-allowed;
+}
+
+/* --- Adaptación Responsiva --- */
+@media (max-width: 768px) {
+  /* En pantallas más pequeñas, se apilan verticalmente */
+  .imagen-display, .formulario-edicion {
+    flex: 1 1 100%; 
+  }
+}

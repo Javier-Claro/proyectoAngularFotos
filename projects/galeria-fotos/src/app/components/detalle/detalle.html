@@ -1,0 +1,40 @@
+<div class="detalle-container" *ngIf="foto && detalleForm">
+  <h3>🖼️ Detalle de Foto (ID: {{ foto.id }})</h3>
+
+  <div class="imagen-display">
+    <img [src]="foto.url" [alt]="foto.title">
+    <p>Álbum ID: **{{ foto.albumId }}**</p>
+  </div>
+
+  <div class="formulario-edicion">
+    <form [formGroup]="detalleForm" (ngSubmit)="guardarCambios()">
+
+      <div class="form-group">
+        <label for="title">Título:</label>
+        <input id="title" type="text" formControlName="title">
+        
+        <div class="error-msg" *ngIf="f['title'].invalid && f['title'].touched">
+          <span *ngIf="f['title'].errors?.['required']">El título es obligatorio.</span>
+          <span *ngIf="f['title'].errors?.['minlength']">Debe tener al menos 5 caracteres.</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="url">URL de Imagen Completa:</label>
+        <input id="url" type="text" formControlName="url">
+        
+        <div class="error-msg" *ngIf="f['url'].invalid && f['url'].touched">
+          <span *ngIf="f['url'].errors?.['required']">La URL es obligatoria.</span>
+          <span *ngIf="f['url'].errors?.['pattern']">Debe ser un formato de URL (http/https).</span>
+        </div>
+      </div>
+
+      <button type="submit" [disabled]="detalleForm.invalid">Guardar cambios</button>
+
+    </form>
+  </div>
+</div>
+
+<div *ngIf="!foto">
+  <p>Cargando detalle de foto...</p>
+</div>

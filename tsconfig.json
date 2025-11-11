@@ -52,6 +52,12 @@
     },
     {
       "path": "./projects/publicaciones/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/galeria-fotos/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/galeria-fotos/tsconfig.spec.json"
     }
   ]
 }

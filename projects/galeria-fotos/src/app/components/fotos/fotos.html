@@ -1,0 +1,20 @@
+<div class="header-section">
+  <h2>📸 Listado de Fotos</h2>
+  <p>Mostrando las primeras 100 fotos de JSONPlaceholder con diseño responsivo.</p>
+</div>
+
+<div class="fotos-grid" *ngIf="fotos$ | async as fotos; else loading">
+  
+  <div class="foto-card" *ngFor="let foto of fotos">
+    
+    <img [src]="foto.thumbnailUrl" [alt]="foto.title">
+    
+    <p class="title-text">**{{ foto.title }}**</p>
+    
+    <a [routerLink]="['/detalle', foto.id]" class="detalle-button">Ver detalle</a>
+  </div>
+</div>
+
+<ng-template #loading>
+  <p class="loading-msg">Cargando datos. Por favor, espere...</p>
+</ng-template>
